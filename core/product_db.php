@@ -52,4 +52,14 @@ function delete_product($id) {
     $stmt = $conn->prepare($sql);
     return $stmt->execute([$id]);
 }
+
+// Tìm kiếm sản phẩm
+function search_products($keyword) {
+    global $conn;
+    $keyword = "%$keyword%";
+    $sql = "SELECT * FROM products WHERE name LIKE ? OR description LIKE ?";
+    $stmt = $conn->prepare($sql);
+    $stmt->execute([$keyword, $keyword]);
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
 ?>
