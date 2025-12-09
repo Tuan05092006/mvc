@@ -21,14 +21,37 @@ function get_user_by_id($id) {
 }
 
 // Thêm user mới
-function add_user($full_name, $email, $phone, $password, $role) {
+function add_user($full_name, $email, $phone, $password, $role = 'user') {
     global $conn;
-    // Nên mã hóa mật khẩu trước khi lưu
-    // $hashed_password = password_hash($password, PASSWORD_DEFAULT); 
+    // Mã hóa mật khẩu trước khi lưu
+    $hashed_password = password_hash($password, PASSWORD_DEFAULT); 
     
     $sql = "INSERT INTO users (full_name, email, phone, password, role) VALUES (?, ?, ?, ?, ?)";
     $stmt = $conn->prepare($sql);
-    return $stmt->execute([$full_name, $email, $phone, $password, $role]);
+    return $stmt->execute([$full_name, $email, $phone, $hashed_password, $role]);
+}
+
+// Kiểm tra đăng nhập
+function check_login($email, $password) {
+    global $conn;
+    $sql = "SELECT * FROM users WHERE email = ?";
+    $stmt = $conn->prepare($sql);
+    $stmt->execute([$email]);
+    $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if ($user && password_verify($password, $user['password'])) {
+        return $user;
+    }
+    return false;
+}
+
+// Kiểm tra email tồn tại
+function check_email_exists($email) {
+    global $conn;
+    $sql = "SELECT COUNT(*) FROM users WHERE email = ?";
+    $stmt = $conn->prepare($sql);
+    $stmt->execute([$email]);
+    return $stmt->fetchColumn() > 0;
 }
 
 // Cập nhật user

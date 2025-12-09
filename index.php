@@ -1,5 +1,6 @@
 <?php
 // index.php - Controller for the Homepage
+session_start();
 
 require_once './core/category_db.php';
 require_once './core/product_db.php';

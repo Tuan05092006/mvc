@@ -35,7 +35,7 @@
                             <td class="py-3 px-6 text-left whitespace-nowrap font-medium"><?php echo $product['id']; ?></td>
                             <td class="py-3 px-6 text-left">
                                 <?php if (!empty($product['image'])): ?>
-                                    <img src="../../uploads/<?php echo htmlspecialchars($product['image']); ?>" alt="Product Image" class="h-12 w-12 object-cover rounded">
+                                    <img src="../../img/<?php echo htmlspecialchars(basename($product['image'])); ?>" alt="Product Image" class="h-12 w-12 object-cover rounded">
                                 <?php else: ?>
                                     <span class="text-gray-400">No image</span>
                                 <?php endif; ?>

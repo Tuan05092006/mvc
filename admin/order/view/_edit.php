@@ -71,7 +71,7 @@
                             <td class="py-3 px-6 text-left whitespace-nowrap font-medium"><?php echo htmlspecialchars($detail['product_name']); ?></td>
                             <td class="py-3 px-6 text-left">
                                 <?php if (!empty($detail['image'])): ?>
-                                    <img src="../../uploads/<?php echo htmlspecialchars($detail['image']); ?>" class="h-10 w-10 object-cover rounded">
+                                    <img src="../../img/<?php echo htmlspecialchars(basename($detail['image'])); ?>" class="h-10 w-10 object-cover rounded">
                                 <?php endif; ?>
                             </td>
                             <td class="py-3 px-6 text-left"><?php echo $detail['quantity']; ?></td>

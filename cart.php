@@ -26,9 +26,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 } else {
                     $_SESSION['cart'][$product_id] = $quantity;
                 }
+                $_SESSION['success_msg'] = "Product added to cart successfully!";
             }
         }
-        header('Location: cart.php');
+
+        // Check for AJAX request
+        if (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == 'xmlhttprequest') {
+            header('Content-Type: application/json');
+            echo json_encode([
+                'status' => 'success',
+                'message' => 'Product added to cart successfully!',
+                'cart_count' => array_sum($_SESSION['cart'])
+            ]);
+            exit;
+        }
+
+        // Redirect back to the previous page if possible, else cart
+        if (isset($_SERVER['HTTP_REFERER'])) {
+            header('Location: ' . $_SERVER['HTTP_REFERER']);
+        } else {
+            header('Location: cart.php');
+        }
         exit;
     }
 

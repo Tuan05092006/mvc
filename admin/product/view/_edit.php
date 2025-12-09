@@ -50,7 +50,7 @@
                     <label class="block text-gray-700 text-sm font-bold mb-2" for="image">Image</label>
                     <?php if (!empty($product['image'])): ?>
                         <div class="mb-2">
-                            <img src="../../uploads/<?php echo htmlspecialchars($product['image']); ?>" alt="Current Image" class="h-20 w-20 object-cover rounded">
+                            <img src="../../img/<?php echo htmlspecialchars(basename($product['image'])); ?>" alt="Current Image" class="h-20 w-20 object-cover rounded">
                         </div>
                     <?php endif; ?>
                     <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-blue-500" id="image" type="file" name="image">

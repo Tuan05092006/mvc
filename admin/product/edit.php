@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // Handle Image Upload if new image is selected
     if (isset($_FILES['image']) && $_FILES['image']['error'] == 0) {
-        $target_dir = "../../uploads/";
+        $target_dir = "../../img/";
         if (!file_exists($target_dir)) {
             mkdir($target_dir, 0777, true);
         }
